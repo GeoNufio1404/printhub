@@ -1,0 +1,58 @@
+[2026-10-16T17:10:30-06:00] Esperando una revision nueva del Rollout (hash actual: 5c77798b44)
+[2026-10-16T17:12:20-06:00] Revision nueva: 784dcddfdd
+[2026-10-16T17:12:22-06:00] fase=Progressing paso=0 peso-canary=0% abortado=false | analisis: 
+[2026-10-16T17:12:43-06:00] fase=Progressing paso=1 peso-canary=20% abortado=false | analisis: sa-platform-api-gateway-784dcddfdd-2-1   Running 
+[2026-10-16T17:14:38-06:00] fase=Progressing paso=0 peso-canary=0% abortado=true | analisis: sa-platform-api-gateway-784dcddfdd-2-1   Failed 
+[2026-10-16T17:14:39-06:00] Rollout abortado y revertido a la version estable: RolloutAborted: Rollout aborted update to revision 2: Step-based analysis phase error/failed: Metric "tasa-de-error" assessed Failed due to failed (2) > failureLimit (1)
+[2026-10-16T17:14:39-06:00] Resultado final
+    Name:            sa-platform-api-gateway
+    Namespace:       sa-p9
+    Status:          ✖ Degraded
+    Message:         RolloutAborted: Rollout aborted update to revision 2: Step-based analysis phase error/failed: Metric "tasa-de-error" assessed Failed due to failed (2) > failureLimit (1)
+    Strategy:        Canary
+      Step:          0/6
+      SetWeight:     0
+      ActualWeight:  0
+    Images:          us-central1-docker.pkg.dev/project-2cbee419-ed7b-469e-89d/sa-p9/api-gateway:1.1.2 (stable)
+    Replicas:
+      Desired:       2
+      Current:       2
+      Updated:       0
+      Ready:         2
+      Available:     2
+    
+    NAME                                                 KIND         STATUS         AGE    INFO
+    ⟳ sa-platform-api-gateway                            Rollout      ✖ Degraded     21m    
+    ├──# revision:2                                                                         
+    │  ├──⧉ sa-platform-api-gateway-784dcddfdd           ReplicaSet   • ScaledDown   2m25s  canary
+    │  │  └──□ sa-platform-api-gateway-784dcddfdd-vrln2  Pod          ◌ Terminating  2m24s  ready:1/1
+    │  └──α sa-platform-api-gateway-784dcddfdd-2-1       AnalysisRun  ✖ Failed       2m3s   ✔ 2,✖ 2
+    └──# revision:1                                                                         
+       └──⧉ sa-platform-api-gateway-5c77798b44           ReplicaSet   ✔ Healthy      21m    stable
+          ├──□ sa-platform-api-gateway-5c77798b44-h68g5  Pod          ✔ Running      21m    ready:1/1
+          └──□ sa-platform-api-gateway-5c77798b44-z5nlt  Pod          ✔ Running      21m    ready:1/1
+
+[2026-10-16T17:14:40-06:00] Mediciones de los AnalysisRun de esta revision
+  sa-platform-api-gateway-784dcddfdd-2-1  fase=Failed  Metric "tasa-de-error" assessed Failed due to failed (2) > failureLimit (1)
+    metrica latencia-p95: fase=Successful exitosas=2 fallidas=0
+      2026-10-16T23:13:37Z  valor=[0.05680067347317161]  Successful
+      2026-10-16T23:14:37Z  valor=[0.047693805155148254]  Successful
+    metrica tasa-de-error: fase=Failed exitosas=0 fallidas=2
+      2026-10-16T23:13:37Z  valor=[0.1292850676054045]  Failed
+      2026-10-16T23:14:37Z  valor=[0.12758161395844922]  Failed
+
+[2026-10-16T17:14:41-06:00] Consultas PromQL del AnalysisTemplate
+  tasa-de-error  (exito si: len(result) == 1 && !isNaN(result[0]) && result[0] < 0.01)
+    (
+      sum(rate(printhub_http_request_duration_seconds_count{namespace="sa-p9", app_kubernetes_io_name="api-gateway", rollouts_pod_template_hash="{{args.canary-hash}}", http_response_status_code=~"5.."}[2m]))
+      or vector(0)
+    )
+    /
+    sum(rate(printhub_http_request_duration_seconds_count{namespace="sa-p9", app_kubernetes_io_name="api-gateway", rollouts_pod_template_hash="{{args.canary-hash}}"}[2m]))
+    
+  latencia-p95  (exito si: len(result) == 1 && !isNaN(result[0]) && result[0] < 0.5)
+    histogram_quantile(0.95,
+      sum by (le) (rate(printhub_http_request_duration_seconds_bucket{namespace="sa-p9", app_kubernetes_io_name="api-gateway", rollouts_pod_template_hash="{{args.canary-hash}}"}[2m]))
+    )
+    
+[2026-10-16T17:14:41-06:00] Registro: evidencias/fallo-canary-20261016-171029.log
