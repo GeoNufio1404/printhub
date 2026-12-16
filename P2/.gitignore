@@ -1,8 +1,0 @@
-node_modules/
-.env
-*.log
-dist/
-build/
-
-# Volumen de datos MySQL (generado por docker-compose)
-backend/db/mysql-data/

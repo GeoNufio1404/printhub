@@ -8,8 +8,6 @@
 #      sube a Artifact Registry con la version del tag,
 #   3. abre un Pull Request en el repo GitOps cambiando las etiquetas.
 #
-# P10: api-gateway, ordenes-service y figuras-service se construyen desde
-# P10/servicios (instrumentados con OpenTelemetry); el resto sigue en P5.
 # ArgoCD aplica el cambio cuando el PR se fusiona.
 #
 # Disparo: tag de version semantica, p. ej.  git tag v1.0.0 && git push origin v1.0.0
@@ -45,13 +43,13 @@ jobs:
     strategy:
       matrix:
         include:
-          - { image: api-gateway, context: P10/servicios/api-gateway }
-          - { image: auth-service, context: P5/auth-service }
-          - { image: figuras-service, context: P10/servicios/figuras-service }
-          - { image: materiales-service, context: P5/materiales-service }
-          - { image: ordenes-service, context: P10/servicios/ordenes-service }
-          - { image: cronjob-heartbeat, context: P5/cronjobs/heartbeat }
-          - { image: cronjob-resumen, context: P5/cronjobs/resumen }
+          - { image: api-gateway, context: services/api-gateway }
+          - { image: auth-service, context: services/auth-service }
+          - { image: figuras-service, context: services/figuras-service }
+          - { image: materiales-service, context: services/materiales-service }
+          - { image: ordenes-service, context: services/ordenes-service }
+          - { image: cronjob-heartbeat, context: services/cronjobs/heartbeat }
+          - { image: cronjob-resumen, context: services/cronjobs/resumen }
     steps:
       - uses: actions/checkout@v7
       - name: Version desde el tag (v1.2.3 -> 1.2.3)

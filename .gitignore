@@ -1,0 +1,14 @@
+.env
+node_modules/
+__pycache__/
+*.db
+*.db-*
+
+# Terraform: el estado vive en GCS, nunca en el repo
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+*.auto.tfvars
+secrets/
