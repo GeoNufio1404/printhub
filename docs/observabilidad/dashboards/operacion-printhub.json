@@ -2,14 +2,14 @@
   "annotations": {
     "list": []
   },
-  "description": "P10: tablero de operación organizado por SLO y las cuatro señales de oro.",
+  "description": "Tablero de operación organizado por SLO y las cuatro señales de oro.",
   "editable": true,
   "links": [
     {
       "targetBlank": true,
       "title": "Runbooks",
       "type": "link",
-      "url": "https://github.com/GeoNufio1404/Practicas-SA-B-201901444/tree/main/P10/docs/runbooks"
+      "url": "https://github.com/GeoNufio1404/printhub/tree/main/docs/observabilidad/runbooks"
     }
   ],
   "panels": [
